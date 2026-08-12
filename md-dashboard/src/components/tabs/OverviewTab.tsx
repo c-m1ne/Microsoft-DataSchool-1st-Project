@@ -17,7 +17,7 @@ export default function OverviewTab() {
   // 백엔드 데이터를 보관할 State
   const [salesTrendData, setSalesTrendData] = useState<SalesTrendData | null>(null);
   const [salesTrendUnit, setSalesTrendUnit] = useState<SalesTrendUnit>('month');
-  const [categorySalesData, setCategorySalesData] = useState([]);
+  const [categorySalesData, setCategorySalesData] = useState<any[]>([]);
   const [filters, setFilters] = useState<OverviewFilters | null>(null);
   const [kpiData, setKpiData] = useState<OverviewKpiData | null>(null);
   const [kpiLoading, setKpiLoading] = useState(false);
@@ -34,15 +34,18 @@ export default function OverviewTab() {
   const [currency, setCurrency] = useState<DisplayCurrency>('KRW');
   const exchangeRate = Number(process.env.NEXT_PUBLIC_KRW_PER_USD) || 1350;
   const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
   const handleFilterChange = useCallback((nextFilters: OverviewFilters) => {
     setKpiLoading(true);
     setKpiError('');
     setFilters(nextFilters);
   }, []);
+
   const handleGoalSettingsChange = useCallback((goals: GoalSettings, unit: GoalUnit) => {
     setGoalSettings(goals);
     setGoalUnit(unit);
   }, []);
+
   const goalAmount = useMemo(() => {
     if (!filters) return goalSettings[goalUnit];
     const periodDays = Math.max(
@@ -208,7 +211,7 @@ export default function OverviewTab() {
         </div>
       </section>
 
-      {/* 5. 우선 확인 위험 SKU 테이블 (전체 너비) */}
+      {/* 7. 우선 확인 위험 SKU 테이블 (전체 너비) */}
       <section>
         <RiskSkuTable />
       </section>
