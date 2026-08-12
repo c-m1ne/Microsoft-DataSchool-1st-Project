@@ -19,9 +19,11 @@ app = FastAPI(
 )
 
 # CORS 허용 도메인 목록 정의 (로컬 + Azure 프론트엔드 URL)
+# CORS 허용 도메인 목록
 origins = [
     "http://localhost:3000",
     "https://team2-next-js-front-fnbbd8aqchdraudv.koreacentral-01.azurewebsites.net",
+    "https://team2-next-js-front-fnbbd8aqchdraudv.koreacentral-01.azurewebsites.net/", # 끝에 슬래시 포함 버전 추가
 ]
 
 # settings.CORS_ORIGINS에 설정값이 있는 경우 함께 추가
