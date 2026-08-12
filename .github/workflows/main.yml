@@ -24,9 +24,9 @@ jobs:
 
       - name: npm install, build, and test
         run: |
+          cd md-dashboard
           npm install
           npm run build --if-present
-        working-directory: ./md-dashboard
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
