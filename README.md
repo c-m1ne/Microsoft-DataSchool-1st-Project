@@ -1,4 +1,4 @@
-Tech Stack
+# Tech Stack
 
 # Cloud & AI
 1. AZURE ML
