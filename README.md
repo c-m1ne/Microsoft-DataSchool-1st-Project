@@ -1,43 +1,59 @@
-.env 파일
+Tech Stack
 
-1. AZURE SQL DB
-- DB_SERVER
-- DB_PORT
-- DB_USER
-- DB_PASSWORD
+# Cloud & AI
+AZURE ML
+AZURE OPEN AI
+AZURE AI SEARCH
+AZURE APP SERVICE
 
-2. AZURE OPEN AI
-- AZURE_OPENAI_ENDPOINT
-- AZURE_OPENAI_KEY
-- AZURE_DEPLOYMENT_NAME
+# Web Frameworks
+NEXT.JS
+FAST API
 
-3. AZURE AI SEARCH
-- AZURE_AI_SEARCH_ENDPOINT
-- AZURE_AI_SEARCH_API_KEY
+# Testing & Docs
+SWAGGER UI
 
-4. LOGIN
-- ROLE_CEO_PASSWORD
-- ROLE_MD_PASSWORD
-- ROLE_STOCK_PASSWORD
+배포된 Azure App Service 환경과 로컬 개발 환경 중 선택하여 확인하실 수 있습니다.
 
-* 해당 프로젝트는 AZURE를 사용하여 클라우드 - 로컬간 연동이 필요한 프로젝트로 상기 3개의 리소스를 추가 후
-* 로컬 폴더에서 .env 파일에 각 엔드포인트 연동을 진행해야 정상적으로 구동이 됩니다.
+1. 배포된 서비스 접속
+- Azure App Service URL: https://team2-next-js-front-fnbbd8aqchdraudv.koreacentral-01.azurewebsites.net/
 
-
-1. 로컬
-프론트 엔드 (PORT : 3000)
+2. 로컬 개발 환경 실행
+프론트엔드 (PORT :3000)
 cd md-dashboard
 npm run dev
 
-백엔드 (PORT : 8000)
+백엔드 (PORT :8000)
 cd md-dashboard/backend
 .\.venv\Scripts\Activate.ps1
 uvicorn main:app --reload
 
-2. AZURE APP SERVICE
-https://team2-next-js-front-fnbbd8aqchdraudv.koreacentral-01.azurewebsites.net/
+> ⚠️ 구동 전 필수 사항  
+> 본 프로젝트는 Azure 클라우드 리소스 연동이 필요합니다. 아래의 환경 변수(.env) 세팅을 진행해 주셔야 정상 작동합니다.
 
-* AZURE APP SERVICE로 배포까지 진행을 한 상태라 2가지 방법으로 대시보드를 열어 보실 수 있습니다.
+환경 변수 (.env) 설정
+백엔드 폴더 내 .env 파일을 생성하고 다음 리소스 키를 설정합니다.
+
+.env
+1. AZURE SQL DB
+DB_SERVER=<your_db_server>
+DB_PORT=1433
+DB_USER=<your_db_user>
+DB_PASSWORD=<your_db_password>
+
+2. AZURE OPEN AI
+AZURE_OPENAI_ENDPOINT=<your_openai_endpoint>
+AZURE_OPENAI_KEY=<your_openai_key>
+AZURE_DEPLOYMENT_NAME=<your_deployment_name>
+
+3. AZURE AI SEARCH
+AZURE_AI_SEARCH_ENDPOINT=<your_search_endpoint>
+AZURE_AI_SEARCH_API_KEY=<your_search_key>
+
+4. LOGIN ROLE PASSWORDS
+ROLE_CEO_PASSWORD=<ceo_password>
+ROLE_MD_PASSWORD=<md_password>
+ROLE_STOCK_PASSWORD=<stock_password>
 
 <img width="1059" height="597" alt="image" src="https://github.com/user-attachments/assets/bbcd986e-3988-48c3-bba2-7be1c9db37fd" />
 <img width="1324" height="737" alt="image" src="https://github.com/user-attachments/assets/0a86fb08-f621-4800-9d83-453dbeb99251" />
