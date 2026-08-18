@@ -66,7 +66,6 @@ ROLE_STOCK_PASSWORD=<stock_password><br>
 <img width="1009" height="564" alt="image" src="https://github.com/user-attachments/assets/e06a6717-7a44-489e-82ba-9170570d832a" />
 <img width="1009" height="476" alt="image" src="https://github.com/user-attachments/assets/abc6357a-0e11-4487-a252-6f51da643131" />
 <img width="1006" height="479" alt="image" src="https://github.com/user-attachments/assets/0c12d11b-794c-4642-8310-f5553b546711" />
-<img width="1008" height="473" alt="image" src="https://github.com/user-attachments/assets/69962549-7324-48ec-a703-bbb75272e9c8" />
 <img width="997" height="477" alt="image" src="https://github.com/user-attachments/assets/288ea357-7f78-4f96-894d-f89a626be95f" />
 <img width="993" height="477" alt="image" src="https://github.com/user-attachments/assets/30b3009f-1d88-4756-9e9c-1aad50dd6578" />
 <img width="992" height="476" alt="image" src="https://github.com/user-attachments/assets/e4bd03eb-731d-4e6b-b29b-61f073b78322" />
