@@ -7,11 +7,11 @@ Tech Stack
 4. AZURE APP SERVICE
 
 # Web Frameworks
-NEXT.JS
-FAST API
+1. NEXT.JS
+2. FAST API
 
 # Testing & Docs
-SWAGGER UI
+1. SWAGGER UI
 
 배포된 Azure App Service 환경과 로컬 개발 환경 중 선택하여 확인하실 수 있습니다.
 
