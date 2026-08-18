@@ -27,137 +27,181 @@ body {
 }
 */
 
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --bg-main: #090c15;             /* 최하단 딥 다크 배경 */
-  --bg-card: #141a26;             /* 카드 컨테이너 배경 */
-  --bg-input: #1e2638;            /* 인풋 및 버튼 박스 */
-  --border-card: #2f3b52;         /* 카드 테두리 선 */
-  --neon-lime: #00ff66;           /* 네온 그린 하이라이트 */
-  --text-primary: #ffffff;        /* 메인 화이트 텍스트 */
-  --text-secondary: #e2e8f0;      /* 서브 밝은 회색 텍스트 (고가시성) */
-  --text-muted: #cbd5e1;          /* 보조 설명 텍스트 */
+  --c1: #D1D5E3;
+  --c2: #B0B3BF;
+  --c3: #8A8D96;
+  --c4: #65676E;
+  --c5: #3F4145;
+  --glass: rgba(255, 255, 255, 0.54);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --stroke: rgba(255, 255, 255, 0.68);
+  --shadow: 0 24px 70px rgba(63, 65, 69, 0.14);
+  --danger: #8F4A40;
+  --warning: #8A6A2C;
+  --info: #496B8F;
+  --ok: #4F7761;
 }
 
-/* 1. 기본 다크 배경 */
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--bg-main) !important;
-  color: var(--text-primary) !important;
-  font-family: Pretendard, -apple-system, sans-serif;
-  line-height: 1.5;
+  color: var(--c5);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(circle at 14% 10%, rgba(191, 219, 254, 0.95), transparent 28%),
+    radial-gradient(circle at 84% 12%, rgba(221, 214, 254, 0.88), transparent 30%),
+    radial-gradient(circle at 78% 82%, rgba(207, 250, 254, 0.82), transparent 28%),
+    linear-gradient(145deg, #f7f9fc 0%, #edf2f7 46%, #f8fafc 100%);
+  background-attachment: fixed;
 }
 
-/* 2. 대형 카드 컨테이너 입체감 보정 */
-.glass, .glass-card, .card-3d, [class*="bg-white"], [class*="bg-gray-"] {
-  background-color: var(--bg-card) !important;
-  border: 1px solid var(--border-card) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.5), transparent 43%);
 }
 
-/* 3. 글씨 회색 가시성 저하 문제 완전 해결 (화이트 & 밝은 연회색으로 통합) */
-h1, h2, h3, h4, h5, h6 {
-  color: #ffffff !important;
-  font-weight: 700;
+/* Glassmorphism 메인 클래스 */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
 }
 
-p, span, label, th, td, div {
-  color: var(--text-secondary);
+/* 상태 배지 커스텀 클래스 */
+.badge-danger { color: var(--danger); background: rgba(253, 226, 222, 0.72); }
+.badge-warning { color: var(--warning); background: rgba(253, 243, 210, 0.72); }
+.badge-info { color: var(--info); background: rgba(220, 235, 250, 0.70); }
+.badge-ok { color: var(--ok); background: rgba(224, 242, 232, 0.70); }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 글래스모피즘 및 배경 스타일 정의 */
+body {
+  background: linear-gradient(135deg, #eef2f3 0%, #e8edf5 50%, #f3eef5 100%);
+  min-height: 100vh;
+  color: #3f4145;
 }
 
-.text-muted, [class*="text-gray-"], [class*="text-[#8A8D96]"], [class*="text-[#65676E]"] {
-  color: var(--text-muted) !important;
+.glass {
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
 }
 
-/* 4. 회색 막대 그래프 및 프로그레스 바 형광 민트/연두 강제 변경 */
-[class*="bg-gray-"], 
-[class*="bg-slate-"], 
-[class*="bg-[#414348]"],
-[class*="bg-[#3F4145]"],
-div[role="progressbar"] > div,
-.progress-bar-fill {
-  background-color: #10b981 !important;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4) !important;
+/* 뱃지 스타일 정의 */
+.badge-ok {
+  background-color: rgba(79, 119, 97, 0.15);
+  color: #3b5c4a;
 }
 
-/* 5. 버튼 글씨 안 보이는 문제 해결 (상태 배지 고대비 스타일링) */
-/* [과잉재고] 배지 */
-[class*="과잉"], span:contains("과잉재고") {
-  background-color: rgba(245, 158, 11, 0.2) !important;
-  color: #fbbf24 !important;
-  border: 1px solid rgba(245, 158, 11, 0.4) !important;
-  font-weight: 800 !important;
+.badge-info {
+  background-color: rgba(73, 107, 143, 0.15);
+  color: #35506c;
 }
 
-/* [품절] 배지 */
-[class*="품절"], span:contains("품절") {
-  background-color: rgba(239, 68, 68, 0.2) !important;
-  color: #f87171 !important;
-  border: 1px solid rgba(239, 68, 68, 0.4) !important;
-  font-weight: 800 !important;
+.badge-warning {
+  background-color: rgba(138, 106, 44, 0.15);
+  color: #6a5121;
 }
 
-/* [정상 / 이동 / 장기] 배지 */
-[class*="정상"], [class*="이동"], span:contains("정상") {
-  background-color: rgba(59, 130, 246, 0.2) !important;
-  color: #60a5fa !important;
-  border: 1px solid rgba(59, 130, 246, 0.4) !important;
-  font-weight: 800 !important;
+.badge-danger {
+  background-color: rgba(143, 74, 64, 0.15);
+  color: #6d3830;
 }
 
-/* 6. 인풋 및 선택 박스 */
-input[type="text"], 
-input[type="number"], 
-select, 
-textarea,
+/* 26.08.05 Tailwimd v4 대응 이런 쌰갈 */
+@import "tailwindcss";
+
+/* 글래스모피즘 및 배경 기본값 강제 적용 */
+body {
+  background: linear-gradient(135deg, #eef2f3 0%, #e8edf5 50%, #f3eef5 100%) !important;
+  min-height: 100vh;
+  color: #3f4145;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* KPI 4열 그리드 강제 스타일 */
+.kpi-grid-container {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 1.25rem !important;
+  margin-bottom: 1.5rem !important;
+  width: 100% !important;
+}
+
+@media (max-width: 1024px) {
+  .kpi-grid-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi-grid-container {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+}
+
+/* 글래스 카드 강제 스타일 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  border-radius: 24px !important;
+  padding: 1.25rem !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04) !important;
+}
+
+/* 뱃지 강제 스타일 */
+.badge-ok {
+  background-color: rgba(79, 119, 97, 0.15) !important;
+  color: #3b5c4a !important;
+}
+
+.badge-info {
+  background-color: rgba(73, 107, 143, 0.15) !important;
+  color: #35506c !important;
+}
+
+/* app/globals.css 맨 하단에 추가 */
+
+/* 예시 대시보드의 입체감 카드 스타일 */
+.card-3d {
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 28px;
+  box-shadow: 
+    0 20px 35px -10px rgba(160, 175, 200, 0.15),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* 입체감 있는 활성화/단독 버튼 스타일 */
 .btn-3d {
-  background-color: var(--bg-input) !important;
-  border: 1px solid #334155 !important;
-  color: #ffffff !important;
-  border-radius: 8px !important;
+  background-color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-radius: 16px;
+  box-shadow: 
+    0 10px 20px -5px rgba(140, 150, 170, 0.12),
+    0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
 }
 
-/* 7. 주요 실행 버튼 */
-button.btn-primary, 
-button[type="submit"] {
-  background-color: var(--neon-lime) !important;
-  color: #000000 !important;
-  font-weight: 800 !important;
-  border: none !important;
-  border-radius: 8px !important;
-  box-shadow: 0 0 12px rgba(0, 255, 102, 0.35) !important;
-}
-
-/* AI 리포트 모달 전역 보정 */
-.modal-content, [role="dialog"] {
-  background-color: #131822 !important;
-  border: 1px solid #2d3748 !important;
-  color: #ffffff !important;
-}
-
-/* 모달 내부 본문 및 리포트 텍스트 가시성 극대화 */
-[role="dialog"] p, 
-[role="dialog"] span, 
-[role="dialog"] div {
-  color: #e2e8f0 !important;
-}
-
-/* 모달 내 제목 강조 */
-[role="dialog"] h1, 
-[role="dialog"] h2, 
-[role="dialog"] h3, 
-[role="dialog"] h4 {
-  color: #ffffff !important;
-  font-weight: 800 !important;
-}
-
-/* 상단 날짜 뱃지 / 필터 박스 가시성 확보 */
-.modal-date-badge, [class*="bg-white/"] {
-  background-color: #1e2638 !important;
-  color: #10b981 !important;
-  border: 1px solid #334155 !important;
-  font-weight: 700 !important;
+.btn-3d:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px -4px rgba(140, 150, 170, 0.18);
 }
