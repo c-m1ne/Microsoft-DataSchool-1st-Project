@@ -30,10 +30,11 @@ interface TooltipPayloadItem {
   payload?: SalesTrendPoint;
 }
 
+/* 다크 모드용 시리즈 설정 (메인은 형광 민트, 과거 비교군은 보조 회색/파란색 설정) */
 const series = [
-  { netKey: 'current_net_sales', grossKey: 'current_gross_sales', labelKey: 'current_label', opacity: 1, width: 2, dash: '' },
-  { netKey: 'previous_net_sales', grossKey: 'previous_gross_sales', labelKey: 'previous_label', opacity: 0.45, width: 1.4, dash: '8 5' },
-  { netKey: 'two_year_net_sales', grossKey: 'two_year_gross_sales', labelKey: 'two_year_label', opacity: 0.45, width: 1, dash: '2 5' },
+  { netKey: 'current_net_sales', grossKey: 'current_gross_sales', labelKey: 'current_label', opacity: 1, width: 3, dash: '', color: '#10b981' },
+  { netKey: 'previous_net_sales', grossKey: 'previous_gross_sales', labelKey: 'previous_label', opacity: 0.7, width: 1.8, dash: '8 5', color: '#60a5fa' },
+  { netKey: 'two_year_net_sales', grossKey: 'two_year_gross_sales', labelKey: 'two_year_label', opacity: 0.5, width: 1.4, dash: '3 4', color: '#94a3b8' },
 ] as const;
 
 type SeriesKey = (typeof series)[number]['netKey'];
@@ -52,6 +53,7 @@ function formatAxisValue(value: number, currency: DisplayCurrency, exchangeRate:
   return converted.toLocaleString('ko-KR', { maximumFractionDigits: 0 });
 }
 
+/* 툴팁 다크모드 및 고가시성 텍스트 반영 */
 function SalesTooltip({
   active,
   payload,
@@ -76,17 +78,17 @@ function SalesTooltip({
   const pointGoal = totalDays > 0 ? goalAmount * (point.period_days / totalDays) : 0;
 
   return (
-    <div className="min-w-56 rounded-[16px] border border-white/90 bg-white/95 p-4 shadow-[0_12px_28px_-10px_rgba(63,65,69,0.25)] backdrop-blur-md">
-      <p className="mb-3 text-xs font-extrabold text-[#3F4145]">{point.label}</p>
+    <div className="min-w-56 rounded-2xl border border-[#334155] bg-[#1e2638] p-4 shadow-2xl backdrop-blur-md">
+      <p className="mb-3 text-xs font-extrabold text-[#f8fafc]">{point.label}</p>
       <div className="space-y-3">
         {series.filter((item) => visibleSeries.includes(item.netKey)).map((item) => {
           const netSales = Number(point[item.netKey] ?? 0);
           const grossSales = Number(point[item.grossKey] ?? 0);
           return (
             <div key={item.netKey} style={{ opacity: item.opacity }}>
-              <p className="text-[10px] font-bold text-[#8A8D96]">{chartData[item.labelKey]}</p>
-              <p className="text-sm font-black text-[#3F4145]">순매출 {formatMoney(netSales, currency, exchangeRate)}</p>
-              <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] font-semibold text-[#8A8D96]">
+              <p className="text-[10px] font-bold text-[#cbd5e1]">{chartData[item.labelKey]}</p>
+              <p className="text-sm font-black text-[#10b981]">순매출 {formatMoney(netSales, currency, exchangeRate)}</p>
+              <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] font-semibold text-[#94a3b8]">
                 <span>총매출 {formatMoney(grossSales, currency, exchangeRate)}</span>
                 <span>목표매출 {formatMoney(pointGoal, currency, exchangeRate)}</span>
               </div>
@@ -124,19 +126,21 @@ export default function SalesTrendChart({
   };
 
   return (
-    <div className="flex min-h-[430px] h-full flex-col justify-between rounded-[32px] border border-white/70 bg-white/50 p-6 shadow-sm backdrop-blur-xl">
+    /* 1. 배경보다 확실히 밝은 다크 카드 배경 적용 */
+    <div className="flex min-h-[430px] h-full flex-col justify-between rounded-[24px] border border-[#2d3748] bg-[#131822] p-6 shadow-xl">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h3 className="text-base font-extrabold text-[#3F4145]">순매출 추이</h3>
-          <p className="mt-0.5 text-xs text-[#8A8D96]">총매출에서 클레임 금액을 제외한 순매출 비교</p>
+          {/* 2. 주 텍스트 화이트/보조 텍스트 연회색 가시성 대폭 상향 */}
+          <h3 className="text-base font-extrabold text-[#f8fafc]">순매출 추이</h3>
+          <p className="mt-0.5 text-xs text-[#cbd5e1]">총매출에서 클레임 금액을 제외한 순매출 비교</p>
         </div>
         <div className="flex items-start gap-4">
-          <span className="rounded-full border border-white/80 bg-white/60 px-3 py-1 text-[11px] font-bold text-[#8A8D96]">
+          <span className="rounded-full border border-[#334155] bg-[#1e2638] px-3 py-1 text-[11px] font-bold text-[#cbd5e1]">
             Y축 단위: {currency === 'KRW' ? '원' : '달러'}
           </span>
           {data && (
             <div className="flex items-start gap-3" role="group" aria-label="순매출 비교 기간 표시">
-              <span className="pt-0.5 text-[11px] font-extrabold text-[#65676E]">표시 기간</span>
+              <span className="pt-0.5 text-[11px] font-extrabold text-[#e2e8f0]">표시 기간</span>
               <div className="flex flex-col gap-1.5">
                 {series.map((item) => {
                   const selected = visibleSeries.includes(item.netKey);
@@ -147,12 +151,12 @@ export default function SalesTrendChart({
                       role="checkbox"
                       aria-checked={selected}
                       onClick={() => toggleSeries(item.netKey)}
-                      className={`flex cursor-pointer items-center justify-end gap-2 text-[11px] font-bold transition ${selected ? 'text-[#3F4145]' : 'text-[#8A8D96]'}`}
-                      style={{ opacity: item.opacity }}
+                      className={`flex cursor-pointer items-center justify-end gap-2 text-[11px] font-bold transition ${selected ? 'text-[#f8fafc]' : 'text-[#64748b]'}`}
+                      style={{ opacity: selected ? 1 : 0.5 }}
                     >
                       <span>{data[item.labelKey]}</span>
-                      <span className="grid h-3.5 w-3.5 place-items-center rounded-full border border-[#8A8D96]" aria-hidden="true">
-                        {selected && <span className="h-1.5 w-1.5 rounded-full bg-[#3F4145]" />}
+                      <span className="grid h-3.5 w-3.5 place-items-center rounded-full border border-[#475569]" aria-hidden="true">
+                        {selected && <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: item.color }} />}
                       </span>
                     </button>
                   );
@@ -163,21 +167,24 @@ export default function SalesTrendChart({
         </div>
       </div>
 
+      {/* 3. 단위 선택 버튼 다크 스타일 전환 */}
       <div className="mb-4 flex flex-wrap items-center justify-start gap-2" aria-label="순매출 집계 단위">
-        {([
-          ['week', '1주일'],
-          ['month', '한달'],
-          ['year', '1년'],
-        ] as const).map(([value, label]) => (
+        {(
+          [
+            ['week', '1주일'],
+            ['month', '한달'],
+            ['year', '1년'],
+          ] as const
+        ).map(([value, label]) => (
           <button
             key={value}
             type="button"
             aria-pressed={unit === value}
             onClick={() => onUnitChange(value)}
-            className={`min-w-16 rounded-[12px] px-3.5 py-2 text-xs font-bold transition-all ${
+            className={`min-w-16 rounded-[10px] px-3.5 py-1.5 text-xs font-bold transition-all ${
               unit === value
-                ? 'bg-[#3F4145] text-white shadow-[0_6px_12px_-2px_rgba(63,65,69,0.25)]'
-                : 'bg-white/70 text-[#65676E] shadow-[0_4px_10px_-2px_rgba(140,150,170,0.12)] hover:bg-white'
+                ? 'bg-[#10b981] text-white shadow-md'
+                : 'bg-[#1e2638] text-[#cbd5e1] border border-[#334155] hover:bg-[#2d3748] hover:text-white'
             }`}
           >
             {label}
@@ -185,20 +192,21 @@ export default function SalesTrendChart({
         ))}
       </div>
 
+      {/* 4. 그래프 X, Y 축 색상 및 형광 그린 라인 적용 */}
       <div className="h-[290px] w-full">
         {hasData && data ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data.points} margin={{ top: 12, right: 14, left: 8, bottom: 0 }}>
-              <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: '#8A8D96', fontSize: 11 }} />
+              <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: '#334155' }} tick={{ fill: '#e2e8f0', fontSize: 11 }} />
               <YAxis
                 width={64}
                 tickLine={false}
-                axisLine={false}
-                tick={{ fill: '#8A8D96', fontSize: 10 }}
+                axisLine={{ stroke: '#334155' }}
+                tick={{ fill: '#e2e8f0', fontSize: 11 }}
                 tickFormatter={(value: number) => formatAxisValue(value, currency, exchangeRate)}
               />
               <Tooltip
-                cursor={{ stroke: '#8A8D96', strokeOpacity: 0.2 }}
+                cursor={{ stroke: '#10b981', strokeOpacity: 0.3 }}
                 content={<SalesTooltip chartData={data} goalAmount={goalAmount} currency={currency} exchangeRate={exchangeRate} visibleSeries={visibleSeries} />}
               />
               {series.filter((item) => visibleSeries.includes(item.netKey)).map((item) => (
@@ -206,19 +214,19 @@ export default function SalesTrendChart({
                   key={item.netKey}
                   type="monotone"
                   dataKey={item.netKey}
-                  stroke="#3F4145"
+                  stroke={item.color}
                   strokeOpacity={item.opacity}
                   strokeWidth={item.width}
                   strokeDasharray={item.dash || undefined}
                   connectNulls
-                  dot={{ r: 3.5, fill: '#3F4145', fillOpacity: item.opacity, stroke: '#FFFFFF', strokeWidth: 1.5 }}
-                  activeDot={{ r: 5 }}
+                  dot={{ r: 4, fill: item.color, fillOpacity: 1, stroke: '#ffffff', strokeWidth: 1.5 }}
+                  activeDot={{ r: 7, fill: '#34d399', stroke: '#ffffff', strokeWidth: 2 }}
                 />
               ))}
             </LineChart>
           </ResponsiveContainer>
         ) : (
-          <div className="flex h-full w-full items-center justify-center rounded-2xl border border-dashed border-gray-200 bg-white/30 text-sm font-medium text-[#8A8D96]">
+          <div className="flex h-full w-full items-center justify-center rounded-2xl border border-dashed border-[#334155] bg-[#1e2638]/50 text-sm font-medium text-[#cbd5e1]">
             조회된 매출 데이터가 없습니다.
           </div>
         )}

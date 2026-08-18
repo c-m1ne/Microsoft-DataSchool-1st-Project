@@ -14,27 +14,28 @@ const riskData = [
 ];
 
 export default function RiskSkuTable() {
+  // 다크 모드에 최적화된 고대비 뱃지 스타일 정의
   const getBadgeStyle = (status: string) => {
     switch (status) {
       case '장기재고':
-        return 'bg-[#F2E8CE] text-[#8C733E]';
+        return 'bg-blue-500/20 border border-blue-500/40 text-blue-400';
       case '품절':
-        return 'bg-[#FCE3DC] text-[#C05638]';
+        return 'bg-red-500/20 border border-red-500/40 text-red-400';
       case '과잉재고':
-        return 'bg-[#DDE2F0] text-[#4A6396]';
+        return 'bg-amber-500/20 border border-amber-500/40 text-amber-300';
       default:
-        return 'bg-gray-100 text-gray-600';
+        return 'bg-gray-500/20 border border-gray-500/40 text-gray-300';
     }
   };
 
   return (
-    <div className="bg-white/50 backdrop-blur-xl border border-white/70 rounded-[32px] p-6 shadow-sm space-y-4">
+    <div className="rounded-[24px] border border-[#2d3748] bg-[#131822] p-6 shadow-xl space-y-4">
       <div className="flex justify-between items-start">
         <div>
-          <h3 className="text-base font-extrabold text-[#3F4145]">우선 확인 위험 SKU</h3>
-          <p className="text-xs text-[#8A8D96] mt-0.5">품절·과잉·장기재고를 한 목록에서 비교</p>
+          <h3 className="text-base font-extrabold text-[#f8fafc]">우선 확인 위험 SKU</h3>
+          <p className="text-xs text-[#cbd5e1] mt-0.5">품절·과잉·장기재고를 한 목록에서 비교</p>
         </div>
-        <button className="bg-white/80 hover:bg-white text-[#3F4145] text-xs font-bold px-4 py-2 rounded-[14px] border border-white/80 shadow-sm transition">
+        <button className="bg-[#1e2638] hover:bg-[#2d3748] text-[#cbd5e1] hover:text-white text-xs font-bold px-4 py-2 rounded-[12px] border border-[#334155] shadow-sm transition">
           CSV 다운로드
         </button>
       </div>
@@ -42,7 +43,7 @@ export default function RiskSkuTable() {
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="text-[11px] font-bold text-[#8A8D96] border-b border-black/5 pb-2">
+            <tr className="text-[11px] font-bold text-[#94a3b8] border-b border-[#2d3748] pb-2">
               <th className="py-3 px-2">상태</th>
               <th className="py-3 px-2">SKU</th>
               <th className="py-3 px-2">상품명</th>
@@ -53,28 +54,28 @@ export default function RiskSkuTable() {
               <th className="py-3 px-2">WOS</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-black/5 text-xs font-medium text-[#3F4145]">
+          <tbody className="divide-y divide-[#2d3748]/50 text-xs font-medium text-[#f8fafc]">
             {riskData.map((row, idx) => (
-              <tr key={idx} className="hover:bg-white/30 transition">
+              <tr key={idx} className="hover:bg-[#1e2638]/50 transition">
                 <td className="py-3 px-2">
-                  <span className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold ${getBadgeStyle(row.status)}`}>
+                  <span className={`px-2.5 py-1 rounded-md text-[10px] font-extrabold ${getBadgeStyle(row.status)}`}>
                     {row.status}
                   </span>
                 </td>
-                <td className="py-3 px-2 font-bold">{row.sku}</td>
-                <td className="py-3 px-2">{row.name}</td>
-                <td className="py-3 px-2">{row.category}</td>
-                <td className="py-3 px-2">{row.hub}</td>
-                <td className="py-3 px-2 font-bold">{row.available}</td>
-                <td className="py-3 px-2">{row.noSaleDays}</td>
-                <td className="py-3 px-2 font-bold">{row.wos}</td>
+                <td className="py-3 px-2 font-bold text-white">{row.sku}</td>
+                <td className="py-3 px-2 text-[#e2e8f0]">{row.name}</td>
+                <td className="py-3 px-2 text-[#cbd5e1]">{row.category}</td>
+                <td className="py-3 px-2 text-[#cbd5e1]">{row.hub}</td>
+                <td className="py-3 px-2 font-bold text-white">{row.available}</td>
+                <td className="py-3 px-2 text-[#cbd5e1]">{row.noSaleDays}</td>
+                <td className="py-3 px-2 font-bold text-white">{row.wos}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <p className="text-[10px] text-[#8A8D96] pt-2">
+      <p className="text-[10px] text-[#94a3b8] pt-2">
         과잉재고는 우선실행 화면에서 WOS 12주 이상을 임시 기준으로 표시했습니다. 장기재고는 무판매 60일 이상으로 고정했습니다.
       </p>
     </div>
