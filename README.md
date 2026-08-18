@@ -57,4 +57,12 @@ ROLE_STOCK_PASSWORD=<stock_password><br>
 
 <img width="1059" height="597" alt="image" src="https://github.com/user-attachments/assets/bbcd986e-3988-48c3-bba2-7be1c9db37fd" />
 <img width="1324" height="737" alt="image" src="https://github.com/user-attachments/assets/0a86fb08-f621-4800-9d83-453dbeb99251" />
+<img width="1012" height="563" alt="image" src="https://github.com/user-attachments/assets/ac9200f9-d1d7-47f2-a4a6-45e9ffb17cf2" />
+<img width="1003" height="567" alt="image" src="https://github.com/user-attachments/assets/055f5b66-95ab-4681-bc5a-b5e42498142f" />
+<img width="1008" height="567" alt="image" src="https://github.com/user-attachments/assets/665454e2-0038-47f8-926e-7fe0fb992f3d" />
+<img width="1010" height="565" alt="image" src="https://github.com/user-attachments/assets/ec3e4f56-3aa3-40a1-a384-b5a4b5e076bf" />
+<img width="1009" height="564" alt="image" src="https://github.com/user-attachments/assets/e06a6717-7a44-489e-82ba-9170570d832a" />
+<img width="1009" height="476" alt="image" src="https://github.com/user-attachments/assets/abc6357a-0e11-4487-a252-6f51da643131" />
+<img width="1008" height="473" alt="image" src="https://github.com/user-attachments/assets/69962549-7324-48ec-a703-bbb75272e9c8" />
+<img width="1005" height="564" alt="image" src="https://github.com/user-attachments/assets/42eb98a1-51b1-48fc-a3c5-0bb6f246ee62" />
 
