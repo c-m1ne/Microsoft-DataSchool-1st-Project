@@ -16,12 +16,12 @@ Tech Stack
 배포된 Azure App Service 환경과 로컬 개발 환경 중 선택하여 확인하실 수 있습니다.
 
 1. 배포된 서비스 접속
-- Azure App Service URL: https://team2-next-js-front-fnbbd8aqchdraudv.koreacentral-01.azurewebsites.net/
+- Azure App Service URL: https://team2-next-js-front-fnbbd8aqchdraudv.koreacentral-01.azurewebsites.net/ <br>
 
 2. 로컬 개발 환경 실행
-프론트엔드 (PORT :3000)
-cd md-dashboard
-npm run dev
+프론트엔드 (PORT :3000)<br>
+cd md-dashboard<br>
+npm run dev<br>
 
 백엔드 (PORT :8000)
 cd md-dashboard/backend
